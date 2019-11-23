@@ -1,0 +1,75 @@
+
+## Accessing the Server
+
+To serve online experiments, IT has set up for us several virtual machines (VMs). To access a VM, open a terminal and SSH in:
+
+```
+ssh <user-name>@<server-name>.princeton.edu
+```
+
+For security reasons, we will not list the server names here. Please ask Dan, Sam, or Angela R. for the server name directly.
+
+## Installation & Environment Setup
+
+The main VMs are already setup for NivTurk. If you are a starting a new VM, however, you will need to complete the following steps. First, you need to set up a proper Python environment. If you do not have python 3.6+, then define a new conda environment:
+
+```
+conda create -n nivturk python=3.7
+source activate nivturk
+```
+
+The first command will install python, and the second will activate the new environment. You should run this second command everytime you log onto the server, or you may store it in your bash_profile.
+
+Next you need to clone NivTurk onto the server:
+
+```
+git clone https://github.com/nivlab/nivturk.git
+```  
+
+Finally, install the required packages:
+
+```
+cd nivturk
+pip install -r requirements.txt
+```
+
+## Serving via [Flask](https://flask.palletsprojects.com/en/1.1.x/) (Development)
+
+To test out the application (but **not** to serve an actual experiment, see next section) we can use Flask's default web server. From the nivturk folder, run the following commands on the VM:
+
+```
+export FLASK_APP=app.py
+export FLASK_ENV=development
+export FLASK_RUN_PORT=9000
+flask run --host=0.0.0.0
+```
+
+The first two lines tell Flask what application and in what mode to run. The third line specifies the port number. Our VMs are configured to run on ports 9000-9010. The final line starts the web server, and the `host` argument specifies to use an [externally visible server](https://flask.palletsprojects.com/en/1.1.x/quickstart/).
+
+## Serving via [Gunicorn](https://gunicorn.org/) (Production)
+
+The default Flask web server is useful during development, but performs poorly for production purposes. As such, we use gunicorn as our web server for serving experiments to actual participants. Gunicorn is a pure Python application, and far more robust than Flask.
+
+To sever an application with gunicorn, run the following command from inside the nivturk folder:
+
+```
+gunicorn -b 0.0.0.0:9000 -w 4 app:app
+```
+
+The `-b` argument specifies the host and port. Again, we are requesting an externally visible server using one of the pre-approved ports. The `-w` argument configures how many workers gunicorn will run. Four workers allows the application to handle up to four clients concurrently, which is likely able to handle a good number of clients, since not all of them are constantly requesting content. This may need to be adjusted to avoid running out of memory. Finally, `app:app` specifies which application to load.
+
+## Accessing the Experiment
+
+With the web server running, you (or a participant) should be able to reach the experiment by navigating to:
+
+```
+http://<ip-address>:9000/?workerId=<xxx>&assignmentId=<yyy>&hitId=<zzz>
+``` 
+
+To check the IP address of the server, run the following command:
+
+```
+curl ipecho.net/plain; echo
+```
+
+To note, the URL arguments `workerId`, `assignmentId`, & `hitId` are not strictly necessary to reach the page. However, without a `workerId`, the application will automatically redirect a user to the error page.
