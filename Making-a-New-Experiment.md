@@ -12,7 +12,7 @@ Alternately, you can **fork** or **download** the repository from the home page:
 
 ## Step 2: Design new experiment
 
-In the downloaded NivTurk files, find the **experiment.html** file (in _/nivturk/app/templates/experiment.html_). This is the file where you should write or copy/paste your jsPsych experiment. Everything should work with NivTurk as long as you:
+In the downloaded NivTurk files, find the **experiment.html** file (in /app/templates/experiment.html). This is the file where you should write or copy/paste your jsPsych experiment. Everything should work with NivTurk as long as you:
 
 1. Copy any additionally needed plugins into the appropriate folder (e.g. /app/static/js). 
 2. Keep the original `on_finish` code. Specifically, make sure to preserve:
