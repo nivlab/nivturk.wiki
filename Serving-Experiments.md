@@ -77,7 +77,7 @@ http://<ip-address>:9000/?workerId=<xxx>&assignmentId=<yyy>&hitId=<zzz>
 
 To check the IP address of the server, run the following command:
 
-```
+```bash
 curl ipecho.net/plain; echo
 ```
 
