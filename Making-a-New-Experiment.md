@@ -1,0 +1,42 @@
+Designing and running a new experiment with NivTurk should (hopefully) be simple and easy. All an experimenter needs to do is insert their jsPsych experiment code into the preexisting NivTurk architecture. The steps below suggest how one might accomplish this. 
+
+## Step 1: Clone the Repository
+
+The first step is to make a local copy of NivTurk. To do this, open a terminal and run:
+
+```bash
+git clone https://github.com/nivlab/nivturk.git
+```
+
+Alternately, you can **fork** or **download** the repository from the home page: https://github.com/nivlab/nivturk.  
+
+## Step 2: Design new experiment
+
+In the downloaded NivTurk files, find the **experiment.html** file (in _/nivturk/app/templates/experiment.html_). This is the file where you should write or copy/paste your jsPsych experiment. Everything should work with NivTurk as long as you:
+
+1. Copy any additionally needed plugins into the appropriate folder (e.g. /app/static/js). 
+2. Keep the original `on_finish` code. Specifically, make sure to preserve:
+
+```html
+jsPsych.init({
+    timeline: timeline,
+    on_finish: function() {
+        return_data();
+    }
+})
+```
+
+The `return_data()` function, executed by the `on_finish` flag when the experiment is over, is what passes the jsPsych JSON output to NivTurk.
+
+## Step 3: Copy to Server
+
+Finally, open a terminal and SSH in:
+
+```bash
+ssh <user-name>@<server-name>.princeton.edu
+```
+To copy your code, you can use `sftp` or Github:
+
+```bash
+git clone https://github.com/nivlab/nivturk.git
+```
