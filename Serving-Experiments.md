@@ -11,9 +11,18 @@ For security reasons, we will not list the server names here. Please ask Dan, Sa
 
 ## Installation & Environment Setup
 
-The main VMs are already setup for NivTurk. If you are a starting a new VM, however, you will need to complete the following steps. First, you need to set up a proper Python environment. If you do not have python 3.6+, then define a new conda environment:
+The following steps are necessary only the first time you set up a VM or user account. These steps should not need to be repeated every time you want to serve an experiment. 
 
+To set up your environment, you first need to get a working python environment. First you need to point your user account towards the default Anaconda install (these should already be installed on the VMs):
+
+```bash
+export PATH=/opt/anaconda/bin:$PATH 
+echo "export PATH=/opt/anaconda/bin:$PATH" >> .bashrc
 ```
+
+The commands above should only need to be run once. Next you will define a new conda environment:
+
+```bash
 conda create -n nivturk python=3.7
 source activate nivturk
 ```
@@ -22,22 +31,22 @@ The first command will install python, and the second will activate the new envi
 
 Next you need to clone NivTurk onto the server:
 
-```
+```bash
 git clone https://github.com/nivlab/nivturk.git
 ```  
 
 Finally, install the required packages:
 
-```
+```bash
 cd nivturk
 pip install -r requirements.txt
 ```
 
 ## Serving via [Flask](https://flask.palletsprojects.com/en/1.1.x/) (Development)
 
-To test out the application (but **not** to serve an actual experiment, see next section) we can use Flask's default web server. From the nivturk folder, run the following commands on the VM:
+To test out the application (but **not** to serve an actual experiment, see next section) we can use Flask's default web server. **From the nivturk folder**, run the following commands on the VM:
 
-```
+```bash
 export FLASK_APP=app.py
 export FLASK_ENV=development
 export FLASK_RUN_PORT=9000
@@ -50,9 +59,9 @@ The first two lines tell Flask what application and in what mode to run. The thi
 
 The default Flask web server is useful during development, but performs poorly for production purposes. As such, we use gunicorn as our web server for serving experiments to actual participants. Gunicorn is a pure Python application, and far more robust than Flask.
 
-To sever an application with gunicorn, run the following command from inside the nivturk folder:
+To sever an application with gunicorn, run the following command **from inside the nivturk folder**:
 
-```
+```bash
 gunicorn -b 0.0.0.0:9000 -w 4 app:app
 ```
 
