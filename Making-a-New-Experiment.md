@@ -26,7 +26,7 @@ jsPsych.init({
 })
 ```
 
-The `return_data()` function, executed by the `on_finish` flag when the experiment is over, is what passes the jsPsych JSON output to NivTurk.
+The `return_data()` function, executed `on_finish` when the experiment is over, is what passes the jsPsych JSON output to NivTurk.
 
 ## Step 3: Copy to Server
 
@@ -38,5 +38,5 @@ ssh <user-name>@<server-name>.princeton.edu
 To copy your code, you can use `sftp` or Github:
 
 ```bash
-git clone https://github.com/nivlab/nivturk.git
+git clone <experiment-repo>
 ```
