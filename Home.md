@@ -1,1 +1,1 @@
-Welcome to the nivturk wiki!
+This is the **NivTurk** wiki. See the sidebar for helpful articles.
