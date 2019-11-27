@@ -82,3 +82,23 @@ curl ipecho.net/plain; echo
 ```
 
 To note, the URL arguments `workerId`, `assignmentId`, & `hitId` are not strictly necessary to reach the page. However, without a `workerId`, the application will automatically redirect a user to the error page.
+
+## Copying the data off the server
+
+When data collection is complete, the final task is to copy the data off the virtual machine. This can be done using a Secure Copy Protocol; in the Mac terminal this is built-in (as scp), but if you are using a Windows machine then you will need to install a separate SCP client to take care of this. 
+
+On Mac, you can copy a datafile as follows:
+
+```bash
+scp <username>@<server-name>.princeton.edu:filepath/on/server/example.json /local/path/for/file
+```
+
+NB: When you execute the code above, you will be prompted for your login details to the server. 
+
+You can also copy the entire data directory from the server with the recursive copy option:
+
+```bash
+scp -r <username>@<server-name>.princeton.edu:filepath/on/server /local/path/for/folder
+```
+
+
