@@ -77,6 +77,6 @@ In `experiment.py`, you'll see that when we render `experiment.html` we're passi
 return_data("{{workerId}}", "{{assignmentId}}", "{{hitId}}",  "{{a}}", "{{tp_a}}", "{{b}}", "{{tp_b}}", "{{c}}", "{{tp_c}}");
 ```
 
-Note the variables are enclosed in double-quotation marks to denote we want the variable to become a string.
+Note the variables are enclosed in double-quotation marks to denote that, in this case, we want the variable to become a string.
 
-The function `return_data` function works such that, on successful writing of the jsPsych JSON data to disk, the function changes the URL to [/complete?workerId={{workerId}}&assignmentId={{assignmentId}}](/complete?workerId={{workerId}}&assignmentId={{assignmentId}})... This URL change is needed for the TurkPrime function to work. Specifically, the TurkPrime function needs the final six pieces of information (a, b, c, etc.) in order to verify the original worker and to return their corresponding completion code.
+The function `return_data` function works such that, on successful writing of the jsPsych JSON data to disk, the function changes the URL to `/complete?workerId={{workerId}}&assignmentId={{assignmentId}}](/complete?workerId={{workerId}}&assignmentId={{assignmentId}}`... This URL change is needed for the TurkPrime function to work. Specifically, the TurkPrime function needs the final six pieces of information (a, b, c, etc.) in order to verify the original worker and to return their corresponding completion code.
