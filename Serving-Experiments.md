@@ -87,7 +87,7 @@ To note, the URL arguments `workerId`, `assignmentId`, & `hitId` are not strictl
 
 When data collection is complete, the final task is to copy the data off the virtual machine. This can be done using a Secure Copy Protocol; in the Mac terminal this is built-in (as scp), but if you are using a Windows machine then you will need to install a separate SCP client to take care of this. 
 
-On Mac, you can copy a datafile as follows:
+On Mac, you can copy a datafile (example.json in the code below) as follows:
 
 ```bash
 scp <username>@<server-name>.princeton.edu:filepath/on/server/example.json /local/path/for/file
