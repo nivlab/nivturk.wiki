@@ -55,6 +55,8 @@ flask run --host=0.0.0.0
 
 The first two lines tell Flask what application and in what mode to run. The third line specifies the port number. Our VMs are configured to run on ports 9000-9010. The final line starts the web server, and the `host` argument specifies to use an [externally visible server](https://flask.palletsprojects.com/en/1.1.x/quickstart/).
 
+The example code above puts the experiment on port 9000. If you are unsure which ports are currently free for you to use, you can refer to [the relevant section](https://github.com/nivlab/nivturk/wiki/Troubleshooting#determining-if-a-port-is-in-use) of the Troubleshooting page.
+
 ## Serving via [Gunicorn](https://gunicorn.org/) (Production)
 
 The default Flask web server is useful during development, but performs poorly for production purposes. As such, we use gunicorn as our web server for serving experiments to actual participants. Gunicorn is a pure Python application, and far more robust than Flask.
@@ -66,8 +68,6 @@ gunicorn -b 0.0.0.0:9000 -w 4 app:app
 ```
 
 The `-b` argument specifies the host and port. Again, we are requesting an externally visible server using one of the pre-approved ports. The `-w` argument configures how many workers gunicorn will run. Four workers allows the application to handle up to four clients concurrently, which is likely able to handle a good number of clients, since not all of them are constantly requesting content. This may need to be adjusted to avoid running out of memory. Finally, `app:app` specifies which application to load.
-
-The example code above puts the experiment on port 9000. If you are unsure which ports are currently free, you can refer to [the relevant section](https://github.com/nivlab/nivturk/wiki/Troubleshooting#determining-if-a-port-is-in-use) of the Troubleshooting page.
 
 ## Accessing the Experiment
 
