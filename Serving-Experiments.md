@@ -87,15 +87,13 @@ To note, the URL arguments `workerId`, `assignmentId`, & `hitId` are not strictl
 
 ## Copying the data off the server
 
-When data collection is complete, the final task is to copy the data off the virtual machine. This can be done using a Secure Copy Protocol; in the Mac terminal this is built-in (as scp), but if you are using a Windows machine then you will need to install a separate SCP client to take care of this. 
+When data collection is complete, the final task is to copy the data off the virtual machine. This can be done using a Secure Copy Protocol; in the Mac terminal this is built-in (as scp), but if you are using a Windows machine then you will need to install a separate SCP client to take care of this. You do not need to be ssh'd into the virtual machine in order to do this; instead, you can do it from your local machine, and you will then be prompted to enter your login details for the virtual machine.
 
 On Mac, you can copy a datafile (example.json in the code below) as follows:
 
 ```bash
 scp <username>@<server-name>.princeton.edu:<path/on/VM/example.json> </local/path/for/file>
 ```
-
-NB: When you execute the code above, you will be prompted for your login details to the server. 
 
 You can also copy the entire data directory from the server with the recursive copy option:
 
