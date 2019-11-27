@@ -13,3 +13,15 @@ pkill -9 -t pts/0
 ### Closing an orphaned port
 
 If for some reason a server is still open on some port, despite all accounts having logged off, follow the instructions from [this thread](https://stackoverflow.com/questions/24387451/how-can-i-kill-whatever-process-is-using-port-8080-so-that-i-can-vagrant-up/24388281):
+
+### Determining if a port is in use
+
+If you are not sure whether a server is still open (i.e., listening) on a particular port, you can check using the netstat utility. Since our experiments run on ports 9000-9010, we can filter out non-experiment ports using regular expressions:
+
+```bash
+netstat -plnt | grep ':90*'
+```
+
+If you see a port listed with a state of LISTEN, (e.g., port 9001) in the screenshot below, that means the port is still open.
+
+![open_port](https://user-images.githubusercontent.com/15354053/69742668-274ea780-110b-11ea-81d8-5f889907ed46.png)
