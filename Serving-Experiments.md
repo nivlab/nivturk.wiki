@@ -90,7 +90,7 @@ When data collection is complete, the final task is to copy the data off the vir
 On Mac, you can copy a datafile (example.json in the code below) as follows:
 
 ```bash
-scp <username>@<server-name>.princeton.edu:path/on/server/example.json /local/path/for/file
+scp <username>@<server-name>.princeton.edu:path/on/VM/example.json /local/path/for/file
 ```
 
 NB: When you execute the code above, you will be prompted for your login details to the server. 
@@ -98,7 +98,7 @@ NB: When you execute the code above, you will be prompted for your login details
 You can also copy the entire data directory from the server with the recursive copy option:
 
 ```bash
-scp -r <username>@<server-name>.princeton.edu:path/on/server /local/path/for/folder
+scp -r <username>@<server-name>.princeton.edu:path/on/VM /local/path/for/folder
 ```
 
 
