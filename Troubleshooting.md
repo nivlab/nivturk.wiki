@@ -22,6 +22,6 @@ If you are not sure whether a server is still open (i.e., listening) on a partic
 netstat -plnt | grep ':90*'
 ```
 
-If you see a port listed with a state of LISTEN, (e.g., port 9001 in the screenshot below), that means the port is still open. If a port is not listed, it is free.
+If you see a port listed with a state of LISTEN, (e.g., port 9001 in the screenshot below), that means the port is still open, and therefore unavailable for you to use. If a port is not listed, it is free.
 
 ![open_port](https://user-images.githubusercontent.com/15354053/69742668-274ea780-110b-11ea-81d8-5f889907ed46.png)
