@@ -67,6 +67,8 @@ gunicorn -b 0.0.0.0:9000 -w 4 app:app
 
 The `-b` argument specifies the host and port. Again, we are requesting an externally visible server using one of the pre-approved ports. The `-w` argument configures how many workers gunicorn will run. Four workers allows the application to handle up to four clients concurrently, which is likely able to handle a good number of clients, since not all of them are constantly requesting content. This may need to be adjusted to avoid running out of memory. Finally, `app:app` specifies which application to load.
 
+The example code above puts the experiment on port 9000. If you are unsure which ports are currently free, you can refer to [the **Determining if a port is in use** section of the Troubleshooting page](https://github.com/nivlab/nivturk/wiki/Troubleshooting#determining-if-a-port-is-in-use)
+
 ## Accessing the Experiment
 
 With the web server running, you (or a participant) should be able to reach the experiment by navigating to:
