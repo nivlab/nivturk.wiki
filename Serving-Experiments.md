@@ -42,6 +42,8 @@ cd nivturk
 pip install -r requirements.txt
 ```
 
+**Do not** forget to change the password in the configuration file (`app.ini`) before running your experiment.
+
 ## Serving via [Flask](https://flask.palletsprojects.com/en/1.1.x/) (Development)
 
 To test out the application (but **not** to serve an actual experiment, see next section) we can use Flask's default web server. **From the nivturk folder**, run the following commands on the VM:
