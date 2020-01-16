@@ -63,7 +63,7 @@ The example code above puts the experiment on port 9000. If you are unsure which
 
 The default Flask web server is useful during development, but performs poorly for production purposes. As such, we use gunicorn as our web server for serving experiments to actual participants. Gunicorn is a pure Python application, and far more robust than Flask.
 
-To sever an application with gunicorn, run the following command **from inside the nivturk folder**:
+To serve an application with gunicorn, run the following command **from inside the nivturk folder**:
 
 ```bash
 gunicorn -b 0.0.0.0:9000 -w 4 app:app
