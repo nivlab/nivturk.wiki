@@ -1,4 +1,3 @@
-
 ## Accessing the Server
 
 To serve online experiments, IT has set up for us several virtual machines (VMs). To access a VM, open a terminal and SSH in:
@@ -86,6 +85,26 @@ curl ipecho.net/plain; echo
 ```
 
 To note, the URL arguments `workerId`, `assignmentId`, & `hitId` are not strictly necessary to reach the page. However, without a `workerId`, the application will automatically redirect a user to the error page.
+
+## Using `screen`
+
+One issue with running the virtual machines remotely is that, if your local computer crashes or loses connection, the serving process may be interrupted mid-experiment. Luckily, there is a Unix utility called `screen` that allows a user to start, maintain, and reconnect to "detached" terminal sessions that will remain online even if the user disconnects. 
+
+To start a "detached" session, run the following command while logged onto the virtual machine:
+
+```bash
+screen -S <session-name>
+```
+
+This will start a new terminal session. From there, follow the steps above to serve an experiment. Now you are free to close the terminal (i.e. quit the terminal application); the "detached" session will stay online even if you quit!
+
+Upon next logging onto the virtual machine, you can reconnect to the session by running:
+
+```bash
+screen -r
+```
+
+You can end a screen session as you would end a terminal process (CMD + .). 
 
 ## Copying the data off the server
 
