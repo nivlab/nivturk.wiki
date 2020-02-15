@@ -104,7 +104,7 @@ Upon next logging onto the virtual machine, you can reconnect to the session by 
 screen -r
 ```
 
-You can end a screen session as you would end a terminal process (CMD + .). 
+On Mac, you can end a screen session with Control + A + D.
 
 ## Copying the data off the server
 
