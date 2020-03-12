@@ -40,3 +40,7 @@ To copy your code, you can use `sftp` or Github:
 ```bash
 git clone <experiment-repo>
 ```
+
+## Step 4 (Optional): Cross-Browser Testing
+
+We recommend experimenters test their experiments on a variety of platforms and browsers before deploying an experiment. Cross-browser testing (e.g. testing an experiment on Chrome, Safari, Firefox, etc.) ensures that your code is robust across a variety of user environments. [Browserling](https://www.browserling.com/) offers free cross-browser testing across the most common browsers.
