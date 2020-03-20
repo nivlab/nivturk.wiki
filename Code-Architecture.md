@@ -71,12 +71,12 @@ This script contains miscellaneous functions. This script is a good place for us
 
 ## TurkPrime Integration
 
-In `experiment.py`, you'll see that when we render `experiment.html` we're passing several pieces of metadata (workerId, assignmentId, etc.). These pieces of metadata are initially stored in the Flask Session object when the participant first arrives at the experiment. When we pass those variables `to experiment.html`, they are now accessible within the HTML environment. To reference them, we use curly brackets. For example, in the `return_data` function:
+In `experiment.py`, you'll see that when we render `experiment.html` we're passing several pieces of metadata (workerId, assignmentId, etc.). These pieces of metadata are initially stored in the Flask Session object when the participant first arrives at the experiment. When we pass those variables `to experiment.html`, they are now accessible within the HTML environment. To reference them, we use curly brackets. For example, in the `pass_data` function:
 
 ```html
-return_data("{{workerId}}", "{{assignmentId}}", "{{hitId}}",  "{{a}}", "{{tp_a}}", "{{b}}", "{{tp_b}}", "{{c}}", "{{tp_c}}");
+pass_data("{{workerId}}", "{{assignmentId}}", "{{hitId}}",  "{{a}}", "{{tp_a}}", "{{b}}", "{{tp_b}}", "{{c}}", "{{tp_c}}");
 ```
 
 Note the variables are enclosed in double-quotation marks to denote that, in this case, we want the variable to become a string.
 
-The function `return_data` function works such that, on successful writing of the jsPsych JSON data to disk, the function changes the URL to `/complete?workerId={{workerId}}&assignmentId={{assignmentId}}](/complete?workerId={{workerId}}&assignmentId={{assignmentId}}`... This URL change is needed for the TurkPrime function to work. Specifically, the TurkPrime function needs the final six pieces of information (a, b, c, etc.) in order to verify the original worker and to return their corresponding completion code.
+The function `pass_data` function works such that, on successful writing of the jsPsych JSON data to disk, the function changes the URL to `/complete?workerId={{workerId}}&assignmentId={{assignmentId}}](/complete?workerId={{workerId}}&assignmentId={{assignmentId}}`... This URL change is needed for the TurkPrime function to work. Specifically, the TurkPrime function needs the final six pieces of information (a, b, c, etc.) in order to verify the original worker and to return their corresponding completion code.
