@@ -21,7 +21,7 @@ In the downloaded NivTurk files, find the **experiment.html** file (in /app/temp
 jsPsych.init({
     timeline: timeline,
     on_finish: function() {
-        return_data("{{workerId}}", "{{assignmentId}}", "{{hitId}}",  "{{a}}", "{{tp_a}}", "{{b}}", "{{tp_b}}", "{{c}}", "{{tp_c}}");
+        pass_data("{{workerId}}", "{{assignmentId}}", "{{hitId}}",  "{{a}}", "{{tp_a}}", "{{b}}", "{{tp_b}}", "{{c}}", "{{tp_c}}");
     }
 })
 ```
